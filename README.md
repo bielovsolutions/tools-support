@@ -69,14 +69,13 @@ The ghost is there when you need it and out of sight when you don't. Point at it
 Rust from the keyboard hook to the interface: one language, types shared by the app, the interface and the server.
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph PC["Windows PC"]
     UI["app/ui<br>Leptos, WebAssembly"] <-->|commands and state| Back["app/src-tauri<br>Tauri 2"]
     Back --> Platform["crates/platform<br>keyboard, typing, clipboard"]
     Back --> Core["crates/core<br>triggers, tickets, team"]
   end
-  Back <-->|HTTPS, token| Server["crates/server<br>axum"]
-  Server --> Core2["crates/core<br>the same team rules"]
+  Back <-->|HTTPS, token| Server["crates/server<br>axum, the same core"]
 ```
 
 | Folder | What is inside |
