@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-team"
+description = "Enables the team command without any pre-configured scope."
+commands.allow = ["team"]
+
+[[permission]]
+identifier = "deny-team"
+description = "Denies the team command without any pre-configured scope."
+commands.deny = ["team"]

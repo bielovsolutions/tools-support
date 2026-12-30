@@ -1,0 +1,115 @@
+/* ────────────────────────────────────────────────────────────
+   Tools Support
+   Design and development, from first sketch to release:
+   Bielov Solutions · https://www.bielovsolutions.com
+   ──────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text-primary);
+  font: 400 12px/1.27 Onest, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  cursor: default;
+}
+
+button,
+input,
+textarea {
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+input,
+textarea {
+  cursor: text;
+  user-select: text;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-faint);
+}
+
+textarea {
+  resize: none;
+}
+
+/* Keyboard users see where they are; mouse users don't get rings. */
+input:focus-visible,
+textarea:focus-visible { outline: none; }
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid var(--surface-track-fill);
+  outline-offset: 1px;
+}
+
+ul {
+  list-style: none;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-switch-off);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.icon svg {
+  display: block;
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.t-secondary { color: var(--text-secondary); }
+.t-tertiary { color: var(--text-tertiary); }
+.t-success { color: var(--status-success); }
+.t-warning { color: var(--status-warning); }
+.t-danger { color: var(--status-danger); }
+.grow { flex: 1; min-width: 0; }
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.selectable { user-select: text; }
+
+/* A list at its end does not pass the scroll on to the page behind it. */
+.palette-list,
+.menu-list,
+.modal-body,
+.topic-list,
+.article,
+.menu { overscroll-behavior: contain; }

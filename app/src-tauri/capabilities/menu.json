@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "menu",
+  "description": "Quick menu over other programs: no file, team or system commands",
+  "windows": [
+    "menu"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-load",
+    "allow-load-rules",
+    "allow-list-triggers",
+    "allow-insert-trigger",
+    "allow-add-tickets",
+    "allow-save-settings",
+    "allow-save-overlays",
+    "allow-set-move-mode",
+    "allow-menu-active",
+    "allow-close-menu"
+  ]
+}

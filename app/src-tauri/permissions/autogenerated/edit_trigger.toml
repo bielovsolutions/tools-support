@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-edit-trigger"
+description = "Enables the edit_trigger command without any pre-configured scope."
+commands.allow = ["edit_trigger"]
+
+[[permission]]
+identifier = "deny-edit-trigger"
+description = "Denies the edit_trigger command without any pre-configured scope."
+commands.deny = ["edit_trigger"]

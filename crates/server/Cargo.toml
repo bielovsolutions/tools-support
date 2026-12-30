@@ -1,0 +1,30 @@
+# ────────────────────────────────────────────────────────────
+#   Tools Support
+#   Design and development, from first sketch to release:
+#   Bielov Solutions · https://www.bielovsolutions.com
+# ────────────────────────────────────────────────────────────
+
+[package]
+name = "ts-server"
+description = "Tools Support server: the team, base triggers and the app itself"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "tools-support-server"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+chrono.workspace = true
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio = { version = "1", features = ["fs", "net", "rt-multi-thread", "signal", "time"] }
+ts-core.workspace = true
+
+[lints]
+workspace = true

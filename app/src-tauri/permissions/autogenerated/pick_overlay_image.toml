@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pick-overlay-image"
+description = "Enables the pick_overlay_image command without any pre-configured scope."
+commands.allow = ["pick_overlay_image"]
+
+[[permission]]
+identifier = "deny-pick-overlay-image"
+description = "Denies the pick_overlay_image command without any pre-configured scope."
+commands.deny = ["pick_overlay_image"]

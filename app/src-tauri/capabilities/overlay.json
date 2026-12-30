@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "overlay",
+  "description": "Counter and overlays only read and size themselves",
+  "windows": [
+    "counter",
+    "overlay-*"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-start-dragging",
+    "allow-load",
+    "allow-overlay-image",
+    "allow-resize-overlay"
+  ]
+}

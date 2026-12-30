@@ -1,0 +1,272 @@
+/* ────────────────────────────────────────────────────────────
+   Tools Support
+   Design and development, from first sketch to release:
+   Bielov Solutions · https://www.bielovsolutions.com
+   ──────────────────────────────────────────────────────────── */
+
+.window {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  border-radius: 20px;
+  corner-shape: round;
+  background: var(--text-on-light);
+}
+
+/* Whatever fills the window. Rounded by itself: while it dissolves it is a
+   picture, which the window does not clip. */
+.screen { display: flex; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
+
+/* Sidebar */
+.sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 16px;
+  width: 240px;
+  height: 100%;
+  padding: 18px 12px 14px;
+  background: var(--surface-sidebar);
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.brand .logo { width: 34px; height: 34px; }
+.brand .icon-btn { width: 24px; height: 24px; margin-left: auto; border-radius: var(--r7); background: transparent; color: var(--text-secondary); }
+.brand .icon-btn:hover { background: var(--surface-hover); }
+
+.search-button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 8px 0 13px;
+  border-radius: var(--r12);
+  background: var(--surface-card);
+  color: var(--text-tertiary);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-button:hover { background: var(--surface-raised); }
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--surface-button);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.nav { display: flex; flex-direction: column; gap: 24px; }
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.nav-label { flex: none; height: 20px; padding: 0 12px 0 8px; overflow: hidden; color: var(--text-tertiary); font-size: 11px; white-space: nowrap; }
+
+.nav-item {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: var(--r12);
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover { background: var(--surface-raised); color: var(--text-primary); }
+.nav-item .name { flex: 1; min-width: 0; }
+.nav-item .count { color: var(--text-tertiary-50); font-size: 11px; }
+
+.nav-item[aria-current="page"] { color: var(--text-primary); font-weight: 500; }
+.nav-item[aria-current="page"]:hover { background: transparent; }
+
+.nav-back { margin: 0; color: var(--text-primary); font-size: 12.5px; }
+.nav-back:hover { background: var(--surface-raised); }
+/* Same icon column as the items below, so the labels line up. */
+.nav-back .icon { justify-content: center; width: 15px; transform: translateY(0.5px); }
+.nav-back .icon svg { width: 10px; height: 10px; }
+/* The line box is taller below the letters than above; without the trim a label
+   sits a pixel or two off the centre of its icon. */
+.nav-item .name,
+.search-button .grow { text-box: trim-both cap alphabetic; }
+
+.sidebar-bottom { display: flex; flex-direction: column; gap: 16px; margin-top: auto; }
+
+.quick-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 14px;
+  border-radius: var(--r14);
+  background: var(--surface-card);
+}
+
+.quick-toggle .title { font-size: 12.5px; font-weight: 500; }
+.quick-toggle .hint { margin-top: 5px; color: var(--text-tertiary); font-size: 11px; }
+.sidebar-foot { display: flex; flex-direction: column; gap: 4px; }
+
+/* Folded: the same column, narrower. Icons keep their place; words fade out. */
+.brand > span { flex: 1; min-width: 0; white-space: nowrap; }
+.search-button { overflow: hidden; white-space: nowrap; }
+.quick-toggle { overflow: hidden; white-space: nowrap; justify-content: flex-end; }
+
+.brand,
+.brand .icon-btn,
+.search-button,
+.quick-toggle,
+.quick-toggle .grow,
+.nav-label,
+.nav-group,
+.sidebar-bottom,
+.nav-item .name,
+.nav-item .count,
+.brand > span,
+.search-button .grow,
+.kbd {
+  transition: opacity 0.3s ease, padding 0.5s var(--ease-glide), height 0.5s var(--ease-glide),
+    width 0.5s var(--ease-glide), gap 0.5s var(--ease-glide), flex-grow 0.5s var(--ease-glide),
+    background-color 0.3s ease;
+}
+
+/* The button that unfolds the panel sits under the logo, only while folded. */
+.nav-item.expand {
+  transition: height 0.5s var(--ease-glide), margin 0.5s var(--ease-glide), opacity 0.3s ease,
+    background-color 0.3s ease, visibility 0.5s;
+}
+.sidebar:not(.collapsed) .nav-item.expand { height: 0; margin-top: -16px; visibility: hidden; opacity: 0; }
+
+.sidebar.collapsed { gap: 6px; width: 64px; }
+.sidebar.collapsed :is(.nav-item .name, .nav-item .count, .brand > span, .search-button .grow, .kbd, .quick-toggle .grow) { opacity: 0; }
+.sidebar.collapsed .nav { gap: 8px; }
+.sidebar.collapsed .nav-group { gap: 6px; }
+.sidebar.collapsed .nav-label { height: 0; opacity: 0; }
+.sidebar.collapsed .brand { gap: 0; padding: 0 3px; }
+.sidebar.collapsed .brand .icon-btn { width: 0; visibility: hidden; opacity: 0; }
+.sidebar.collapsed .search-button { gap: 14px; padding: 0 0 0 14px; }
+.sidebar.collapsed .sidebar-bottom { gap: 4px; }
+.sidebar.collapsed .quick-toggle { gap: 0; height: 36px; padding: 0; justify-content: center; background: transparent; }
+/* Only the switch stays, in the middle of the narrow column. */
+.sidebar.collapsed .quick-toggle .grow { flex-grow: 0; overflow: hidden; }
+
+/* Main area */
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 72px 24px 24px;
+}
+
+.topbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 70px;
+}
+
+.topbar h1 {
+  position: absolute;
+  top: 27px;
+  left: 24px;
+  font-size: 13.5px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.window-controls {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+}
+
+.window-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 38px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.window-controls button:hover { background: var(--surface-hover); color: var(--text-primary); }
+.window-controls button.close:hover { background: #ff6464; color: var(--text-white); }
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+/* Ctrl K */
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 560px;
+  padding: 12px;
+  border-radius: var(--r20);
+  background: var(--surface-card);
+}
+
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--r12);
+  background: var(--surface-button);
+  font-size: 13px;
+}
+
+.palette-list { display: flex; flex-direction: column; gap: 2px; max-height: 420px; overflow-y: auto; }
+.palette-group { padding: 4px 12px; color: var(--text-disabled); font-size: 11px; }
+.palette-empty { padding: 12px; color: var(--text-tertiary); }
+
+.palette-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--r11);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.palette-row.selected { background: var(--surface-hover); }
+.palette-row .t-tertiary { font-size: 11px; }

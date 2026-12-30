@@ -1,0 +1,382 @@
+/* ────────────────────────────────────────────────────────────
+   Tools Support
+   Design and development, from first sketch to release:
+   Bielov Solutions · https://www.bielovsolutions.com
+   ──────────────────────────────────────────────────────────── */
+
+/* All movement lives here: transform, opacity, colour and clip-path only, so
+   nothing forces a new layout while it runs. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* A page settling: quick to start, very long to stop. */
+  --ease-arrive: cubic-bezier(0.16, 0.84, 0.24, 1);
+  /* Arrivals: no sharp start. */
+  --ease-soft: cubic-bezier(0.3, 0.6, 0.2, 1);
+  /* A barely visible overshoot: things settle instead of bouncing. */
+  --ease-spring: cubic-bezier(0.3, 1.14, 0.4, 1);
+  /* For things that travel: slow start, slow landing. */
+  --ease-glide: cubic-bezier(0.5, 0, 0.15, 1);
+  /* For the highlight: a long tail, so it never seems to stop short. */
+  --ease-travel: cubic-bezier(0.35, 0.05, 0.08, 1);
+}
+
+/* Hover and press */
+button,
+.input,
+.card,
+.quick-toggle {
+  transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease, transform 0.35s var(--ease-out);
+}
+
+.btn:active:not(:disabled),
+.icon-btn:active,
+.menu-tab:active { transform: scale(0.985); }
+
+.switch::after { transition: transform 0.36s var(--ease-spring); }
+.switch { transition: background-color 0.3s ease; }
+
+/* Icons inside buttons; data-motion is set by the Icon component. */
+.icon svg { transition: transform 0.45s var(--ease-out); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="pop"] svg { transform: scale(1.08); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="turn"] svg { transform: rotate(90deg); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="spin"] svg { transform: rotate(180deg); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="tilt"] svg { transform: rotate(-16deg) scale(1.08); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="left"] svg { transform: translateX(-2px); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="right"] svg { transform: translateX(2px); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="up"] svg { transform: translateY(-2px); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="down"] svg { transform: translateY(2px); }
+button:not(.nav-item, :disabled):hover .icon[data-motion="shake"] svg { transform: rotate(-10deg); }
+.nav-back:hover .icon svg { transform: translateX(-2px); }
+
+/* Sidebar. The highlight travels to the chosen tab, stretched and blurred on the
+   way. Inside it a soft light flows; pointed at, a second light follows the
+   pointer along the fill and the edge. */
+.sidebar { position: relative; transition: width 0.5s var(--ease-glide), gap 0.5s var(--ease-glide); }
+.nav-item { z-index: 1; }
+.nav-item[aria-current="page"] { anchor-name: --current-tab; }
+
+.nav-glide {
+  position: absolute;
+  top: anchor(top);
+  left: anchor(left);
+  width: anchor-size(width, 0px);
+  height: anchor-size(height, 0px);
+  overflow: hidden;
+  position-anchor: --current-tab;
+  border-radius: var(--r12);
+  background: var(--surface-nav-active);
+  pointer-events: none;
+}
+
+/* Only a change of tab glides. While the panel folds, the highlight has to sit on
+   the tab frame for frame. */
+.nav-glide.travel { transition: top 0.6s var(--ease-travel); }
+/* Two names for one motion: swapping them restarts it on every move. */
+.nav-glide.hop-a { animation: smear-a 0.6s ease-in-out; }
+.nav-glide.hop-b { animation: smear-b 0.6s ease-in-out; }
+@keyframes smear-a { 35% { filter: blur(1px); transform: scale(0.98, 1.09); } }
+@keyframes smear-b { 35% { filter: blur(1px); transform: scale(0.98, 1.09); } }
+
+/* Every four seconds a glint runs across the chosen tab: a soft band with a
+   brighter edge in it and a thin echo behind. In between, the tab is plain. */
+.nav-glide .flow::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 96px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 4%) 14%,
+    transparent 24%,
+    rgb(255 255 255 / 4%) 40%,
+    rgb(255 255 255 / 9%) 62%,
+    rgb(255 255 255 / 17%) 74%,
+    rgb(255 255 255 / 5%) 84%,
+    transparent
+  );
+  transform: translateX(-130%) skewX(-20deg);
+  animation: glint 4s infinite;
+}
+@keyframes glint {
+  from { animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
+  42%, to { transform: translateX(300%) skewX(-20deg); }
+}
+
+/* --mx and --my are the pointer, set by the sidebar. */
+.nav-glide::before,
+.nav-glide::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.nav-glide::before {
+  padding: 1px;
+  /* White where the pointer is, turning violet further along the edge. */
+  background: radial-gradient(
+    110px circle at var(--mx) var(--my),
+    rgb(255 255 255 / 90%) 17%,
+    rgb(222 215 255 / 62%) 25%,
+    rgb(172 160 250 / 52%) 38%,
+    rgb(97 77 226 / 28%) 56%,
+    transparent 80%
+  );
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.nav-glide::after { background: radial-gradient(110px circle at var(--mx) var(--my), rgb(130 112 238 / 20%), transparent 72%); }
+.sidebar:has(.nav-item[aria-current="page"]:hover) .nav-glide::before,
+.sidebar:has(.nav-item[aria-current="page"]:hover) .nav-glide::after { opacity: 1; }
+
+/* The outline icon dissolves and the filled one comes into focus in its place.
+   The same for a pressed pin. */
+.swap { display: grid; flex: none; }
+.swap > .icon {
+  grid-area: 1 / 1;
+  transition: opacity 0.45s ease, filter 0.55s ease, transform 0.65s var(--ease-out);
+}
+.swap > .icon:last-child { opacity: 0; filter: blur(3px); transform: scale(1.3); }
+:is([aria-current="page"], [aria-pressed="true"]) > .swap > .icon:first-child {
+  opacity: 0;
+  filter: blur(3px);
+  transform: scale(0.7);
+}
+:is([aria-current="page"], [aria-pressed="true"]) > .swap > .icon:last-child { opacity: 1; filter: none; transform: none; }
+
+/* Folding the sidebar: everything stays in place and the words fade. */
+.sidebar .nav,
+.sidebar .nav-back { animation: fade 0.4s ease; }
+.sidebar .nav { animation-name: fade; transition: gap 0.5s var(--ease-glide); }
+
+/* Every visit: the page comes as one sheet, from the side the chosen tab lies
+   on (--from is 1 below the last one, -1 above), so it moves with the highlight
+   in the sidebar. What is under the heading trails a little: depth, not a queue
+   of blocks popping in. */
+.page { display: contents; }
+.page.enter .content { animation: sheet 0.6s var(--ease-arrive) 0.06s backwards; }
+.page.enter .content > :not(.page-head) { animation: trail 0.8s var(--ease-arrive) 0.06s backwards; }
+@keyframes sheet { from { opacity: 0; transform: translateY(calc(var(--from, 1) * 22px)); } }
+@keyframes trail { from { transform: translateY(calc(var(--from, 1) * 18px)); } }
+
+/* The old page: a picture of it dissolves over the new one (motion.rs). The
+   rest of the window takes no part, so the sidebar moves on undisturbed. */
+:root { view-transition-name: none; }
+:root.leaving-page .page > .content { view-transition-name: page; }
+:root.leaving-step .promo-art { view-transition-name: art; }
+:root.leaving-step :is(.first-body, .coach-body) { view-transition-name: step; }
+:root.leaving-tour .scrim.tour { view-transition-name: tour; }
+:root.leaving-tour .coach { view-transition-name: coach; }
+:root.leaving-screen .screen { view-transition-name: screen; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation: none; }
+::view-transition-old(*) { animation: leave 0.2s ease-out both; }
+::view-transition-old(page),
+::view-transition-old(step) { animation-duration: 0.13s; }
+::view-transition-old(tour),
+::view-transition-old(coach) { animation-duration: 0.35s; }
+/* Signing in and out: a slow dissolve, the old screen coming slightly closer. */
+::view-transition-old(screen) { animation: leave-screen 0.6s ease-in-out both; }
+@keyframes leave-screen { to { opacity: 0; transform: scale(1.02); } }
+@keyframes leave { to { opacity: 0; } }
+
+/* The name of the tab surfaces last. */
+:is(.topbar, .page-head) h1 { animation: fade 0.8s ease 0.25s backwards; }
+
+/* The table and the chart of the tickets trade places. */
+.day-stage > * { animation: rise 0.55s var(--ease-soft) backwards; }
+/* A new filter lets the list arrive again: two names, so it restarts every time. */
+.turn-a { animation: turn-a 0.55s var(--ease-soft); }
+.turn-b { animation: turn-b 0.55s var(--ease-soft); }
+@keyframes turn-a { from { opacity: 0; transform: translateY(8px); } }
+@keyframes turn-b { from { opacity: 0; transform: translateY(8px); } }
+/* A filtered list may be short. Keeping the height stops the page from jumping. */
+.stage { display: flex; flex: none; flex-direction: column; }
+.stage.held { min-height: calc(100vh - 130px); }
+
+/* The highlight of a segmented control slides to the chosen part. */
+.segmented { position: relative; anchor-scope: --segment; isolation: isolate; }
+.segmented button[aria-pressed="true"] { anchor-name: --segment; background: none; }
+.segmented::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: anchor(top);
+  left: anchor(left);
+  width: anchor-size(width, 0px);
+  height: anchor-size(height, 0px);
+  position-anchor: --segment;
+  border-radius: 100px;
+  background: var(--thumb, var(--surface-chip));
+  pointer-events: none;
+  transition: left 0.5s var(--ease-travel), width 0.5s var(--ease-travel);
+}
+/* Scrolling past an end stretches the page and lets it spring back. */
+/* The clip keeps it inside its own place, off the bar above. */
+.bounce {
+  translate: 0 var(--pull, 0px);
+  clip-path: inset(max(0px, -1 * var(--pull, 0px)) -24px max(0px, var(--pull, 0px)));
+  transition: translate 0.14s ease-out, clip-path 0.14s ease-out;
+}
+.bounce.back { transition: translate 0.65s var(--ease-soft), clip-path 0.65s var(--ease-soft); }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+/* Dialogs, lists and messages */
+.scrim { animation: fade 0.3s ease; }
+.modal,
+.palette { animation: dialog 0.42s var(--ease-out); }
+.menu { animation: drop 0.3s var(--ease-out); transform-origin: top; }
+.toast { animation: toast 0.45s var(--ease-out); }
+
+/* Closed (motion.rs): it sinks and dissolves instead of vanishing. */
+.sinking { pointer-events: none; animation: leave 0.24s ease-out both; }
+.sinking > :is(.modal, .palette) { animation: sink 0.24s ease-out both; }
+@keyframes sink { to { transform: translateY(8px) scale(0.985); } }
+
+@keyframes dialog { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px) scaleY(0.96); } }
+@keyframes toast { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+/* Alt+Z menu and overlays */
+.quick-menu { transition: background-color 0.22s ease; }
+.toolbar,
+.pane-at { transition: opacity 0.16s ease; }
+.quick-menu.leaving .toolbar,
+.quick-menu.leaving .pane-at:not(.pinned) { opacity: 0; }
+.quick-menu.active .toolbar { animation: toolbar 0.42s var(--ease-out); }
+.pane { animation: rise 0.24s var(--ease-out); }
+.menu-toast { animation: fade 0.2s ease; }
+.hud-panel { animation: fade 0.45s ease; }
+
+/* Overlay windows: the card arrives, then what is in it. Leaving, it sinks. */
+.hud { transition: opacity 0.34s ease, transform 0.34s var(--ease-out); }
+.hud.leaving { opacity: 0; transform: translateY(5px) scale(0.96); }
+.hud .hud-panel { animation: hud-in 0.6s var(--ease-out) both; }
+.hud .counter > *,
+.hud .note > * {
+  animation: rise 0.55s var(--ease-out) backwards;
+  animation-delay: calc(0.12s + (sibling-index() - 1) * 75ms);
+}
+@keyframes hud-in { from { opacity: 0; transform: translateY(8px) scale(0.95); } }
+.mark { animation: mark 0.34s var(--ease-spring); }
+.capsule i,
+.counter-day i { transition: height 0.3s var(--ease-out); }
+
+@keyframes toolbar { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes mark { from { opacity: 0; transform: translateY(5px) scale(0.7); } }
+
+/* The ghost. Pointed at, the white face sinks into its purple side until the
+   edge is gone, squashes a little and shuts its eyes; one eye peeks. Leaving,
+   it springs back out. A closed eye is the top block of the open one, so the
+   face keeps the shapes of the logo. */
+.logo-home { display: flex; border-radius: var(--r11); cursor: pointer; }
+.ghost svg { overflow: visible; }
+.ghost .g-float { transform-origin: 17px 26px; transition: transform 0.16s ease; }
+.ghost .g-front { transition: transform 0.4s var(--ease-spring); }
+.ghost .g-back {
+  transform-origin: 16.9px 16px;
+  transition: transform 0.4s var(--ease-spring), opacity 0.14s ease;
+}
+.ghost .g-lid { transition: transform 0.18s var(--ease-out); }
+.ghost .g-stem { transform-box: fill-box; transform-origin: top; transition: transform 0.18s var(--ease-out); }
+
+:is(.logo-home, .ghost):hover .g-float { animation: squash 0.46s ease-out; }
+:is(.logo-home, .ghost):hover .g-front { transform: translate(1px, 1px); transition: transform 0.2s var(--ease-out); }
+:is(.logo-home, .ghost):hover .g-back {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: transform 0.2s var(--ease-out), opacity 0.1s ease 0.14s;
+}
+:is(.logo-home, .ghost):hover .g-lid { transform: translateY(1.6px); transition-delay: 0.08s; }
+:is(.logo-home, .ghost):hover .g-stem { transform: scaleY(0); transition-delay: 0.08s; }
+:is(.logo-home, .ghost):hover .g-right .g-lid { animation: peek-lid 2.4s ease 0.8s infinite; }
+:is(.logo-home, .ghost):hover .g-right .g-stem { animation: peek-stem 2.4s ease 0.8s infinite; }
+.logo-home:active .g-float { transform: scale(0.97); }
+
+@keyframes squash {
+  35% { transform: scale(1.08, 0.9); }
+  65% { transform: scale(0.97, 1.04); }
+}
+@keyframes peek-lid { 0%, 40%, 100% { transform: translateY(1.6px); } 8%, 32% { transform: none; } }
+@keyframes peek-stem { 0%, 40%, 100% { transform: scaleY(0); } 8%, 32% { transform: none; } }
+
+/* The window itself grows in, so it does not snap onto the desktop. */
+.window { animation: window-in 0.38s var(--ease-out) backwards; }
+@keyframes window-in { from { opacity: 0; transform: scale(0.965); } }
+/* Steps of the first run: the picture and the words slide in from the side one is
+   going to. The small card in front travels further, which gives depth. */
+.promo-art { animation: step 0.75s var(--ease-arrive) 0.06s backwards; }
+.promo-art .float { animation: step-far 0.95s var(--ease-arrive) backwards; }
+.first-body { animation: step 0.7s var(--ease-arrive) 0.1s backwards; }
+@keyframes step { from { opacity: 0; transform: translateX(calc(var(--from, 1) * 32px)); } }
+@keyframes step-far { from { transform: translateX(calc(var(--from, 1) * 44px)); } }
+.scrim.tour { animation-duration: 0.8s; }
+.coach { animation: dialog 0.7s var(--ease-soft) 0.45s backwards; transition: top 0.75s var(--ease-travel); }
+.coach-body { display: flex; flex-direction: column; gap: 10px; animation: fade 0.45s ease 0.1s backwards; }
+.steps i { transition: width 0.5s var(--ease-travel), background-color 0.5s ease; }
+
+/* Start screen: only the ghost. It lands, its purple side slides out from
+   under the face, it blinks and winks, ending on the face of the logo. */
+.splash {
+  position: absolute;
+  z-index: 80;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--surface-sidebar);
+  transition: opacity 0.36s ease;
+}
+
+.splash.leaving { opacity: 0; pointer-events: none; }
+.splash .ghost { pointer-events: none; transition: transform 0.4s var(--ease-out); }
+.splash.leaving .ghost { transform: scale(1.14); }
+.splash .ghost svg { width: 72px; height: 72px; }
+.splash .g-float { animation: arrive 0.62s var(--ease-out) 0.4s both; }
+.splash .g-front { animation: rise-out 0.5s var(--ease-spring) 0.82s both; }
+.splash .g-back { animation: slide-out 0.5s var(--ease-spring) 0.82s both; }
+.splash .g-lid { animation: blink-lid 1.7s ease 0.4s both; }
+.splash .g-stem { animation: blink-stem 1.7s ease 0.4s both; }
+.splash .g-left .g-lid { animation-name: wink-lid; }
+.splash .g-left .g-stem { animation-name: wink-stem; }
+
+@keyframes arrive {
+  0% { opacity: 0; transform: translateY(6px) scale(0.82); }
+  60% { opacity: 1; transform: translateY(-1px) scale(1.03, 0.98); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes rise-out { from { transform: translate(1px, 1px); } }
+@keyframes slide-out { from { opacity: 0; transform: scale(0.9); } }
+@keyframes blink-lid { 0%, 48%, 62%, 100% { transform: none; } 55% { transform: translateY(1.6px); } }
+@keyframes blink-stem { 0%, 48%, 62%, 100% { transform: none; } 55% { transform: scaleY(0); } }
+@keyframes wink-lid { 0%, 48%, 62%, 68%, 92%, 100% { transform: none; } 55%, 74%, 86% { transform: translateY(1.6px); } }
+@keyframes wink-stem { 0%, 48%, 62%, 68%, 92%, 100% { transform: none; } 55%, 74%, 86% { transform: scaleY(0); } }
+
+/* Nobody watches a window in the background. The glint is taken away, not stopped
+   halfway across. */
+:root.away .flow::after { animation: none; }
+
+/* Follows the "show animations" switch of Windows. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*) { animation-duration: 1ms; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* The pointer must not interrupt the start screen. */
+.splash .ghost { pointer-events: none; }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-close-menu"
+description = "Enables the close_menu command without any pre-configured scope."
+commands.allow = ["close_menu"]
+
+[[permission]]
+identifier = "deny-close-menu"
+description = "Denies the close_menu command without any pre-configured scope."
+commands.deny = ["close_menu"]

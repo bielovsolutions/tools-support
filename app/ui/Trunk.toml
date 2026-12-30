@@ -1,0 +1,17 @@
+# ────────────────────────────────────────────────────────────
+#   Tools Support
+#   Design and development, from first sketch to release:
+#   Bielov Solutions · https://www.bielovsolutions.com
+# ────────────────────────────────────────────────────────────
+
+# https://v2.tauri.app/start/frontend/leptos/
+[build]
+target = "./index.html"
+
+[watch]
+ignore = ["../src-tauri"]
+
+[serve]
+port = 1420
+open = false
+ws_protocol = "ws"

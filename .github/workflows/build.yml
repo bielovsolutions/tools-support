@@ -1,0 +1,60 @@
+# ────────────────────────────────────────────────────────────
+#   Tools Support
+#   Design and development, from first sketch to release:
+#   Bielov Solutions · https://www.bielovsolutions.com
+# ────────────────────────────────────────────────────────────
+
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      # The .exe must start on a PC without the Visual C++ runtime.
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+
+      - uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2
+        with:
+          tool: trunk@0.22.3,cargo-audit
+
+      - name: Check the libraries for known holes
+        run: cargo audit
+
+      - name: Build the interface
+        working-directory: app/ui
+        run: trunk build --release
+
+      - name: Lint
+        run: cargo clippy -p ts-core -p ts-platform -p ts-app -p ts-server -- -D warnings
+
+      - name: Test
+        run: cargo test -p ts-core -p ts-app -p ts-ui -p ts-server
+
+      - name: Test the clipboard (needs a desktop session, so it may not run here)
+        continue-on-error: true
+        run: cargo test -p ts-platform
+
+      - name: Build the app
+        run: cargo build --locked --release -p ts-app --features custom-protocol
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ToolsSupport-windows
+          path: target/release/ToolsSupport.exe
+          if-no-files-found: error

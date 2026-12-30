@@ -1,0 +1,23 @@
+# ────────────────────────────────────────────────────────────
+#   Tools Support
+#   Design and development, from first sketch to release:
+#   Bielov Solutions · https://www.bielovsolutions.com
+# ────────────────────────────────────────────────────────────
+
+[package]
+name = "ts-core"
+description = "Domain logic of Tools Support: no UI and no operating system calls."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+
+[dependencies]
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

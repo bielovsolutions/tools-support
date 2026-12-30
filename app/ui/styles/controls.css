@@ -1,0 +1,239 @@
+/* ────────────────────────────────────────────────────────────
+   Tools Support
+   Design and development, from first sketch to release:
+   Bielov Solutions · https://www.bielovsolutions.com
+   ──────────────────────────────────────────────────────────── */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: var(--r11);
+  background: var(--surface-button);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--surface-hover); }
+.btn.soft { background: var(--surface-hover); }
+.btn.soft:hover { background: var(--surface-active); }
+.btn.primary { background: var(--action-primary-fill); color: var(--text-on-light); font-weight: 500; }
+.btn.primary:hover { background: var(--text-white); }
+.btn.danger { background: var(--status-danger-15); color: var(--status-danger); }
+.btn.ghost { background: transparent; color: var(--text-tertiary); }
+.btn.ghost:hover { background: var(--surface-control); color: var(--text-primary); }
+.btn.text-danger { color: var(--status-danger); }
+.btn.slim { height: 35px; }
+.btn.wide { width: 100%; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+.icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r11);
+  background: var(--surface-button);
+  cursor: pointer;
+}
+
+.icon-btn:hover { background: var(--surface-active); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+.icon-btn.plain { background: transparent; }
+.icon-btn.plain:hover { background: var(--surface-hover); }
+
+/* Switch */
+.switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--surface-switch-off);
+  corner-shape: round;
+  cursor: pointer;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--text-white);
+}
+
+.switch[aria-checked="true"] { background: var(--brand-primary); }
+.switch[aria-checked="true"]::after { transform: translateX(14px); }
+
+/* Segmented control */
+.segmented {
+  display: flex;
+  gap: 3px;
+  height: 36px;
+  padding: 3px;
+  border-radius: var(--r11);
+  background: var(--surface-button);
+}
+
+.segmented button {
+  flex: 1;
+  padding: 0 10px;
+  border-radius: var(--r9);
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+  white-space: nowrap;
+  cursor: pointer;
+  /* The line box is taller below the letters than above; a button centres the
+     box, so without the trim the label sits off centre. */
+  text-box: trim-both cap alphabetic;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface-chip);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Dropdown */
+.dropdown { position: relative; anchor-scope: --dropdown; }
+.dropdown > .select { anchor-name: --dropdown; }
+
+.dropdown > .select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r11);
+  background: var(--surface-button);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* A popover: it floats over everything, so no scrolling parent can cut it or move. */
+.menu {
+  position: fixed;
+  position-anchor: --dropdown;
+  inset: auto;
+  top: anchor(bottom);
+  right: anchor(right);
+  margin: 6px 0;
+  border: 0;
+  color: var(--text-primary);
+  position-try-fallbacks: flip-block;
+  min-width: anchor-size(width);
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: var(--r12);
+  background: var(--surface-control);
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--r9);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.menu button:hover { background: var(--surface-active); }
+.menu-backdrop { position: fixed; z-index: 10; inset: 0; }
+
+/* Inputs */
+.input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r11);
+  background: var(--surface-button);
+}
+
+textarea.input {
+  height: auto;
+  padding: 10px 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field > label,
+.field > .label {
+  color: var(--text-tertiary);
+  font-size: 11.5px;
+}
+
+/* Modal */
+.scrim {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--overlay-scrim);
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 920px;
+  max-height: min(752px, calc(100vh - 48px));
+  padding: 20px;
+  border-radius: var(--r22);
+  background: var(--surface-card);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.modal-head h2 { font-size: 16px; font-weight: 500; }
+.modal-head .icon-btn { background: var(--surface-hover); border-radius: var(--r10); }
+.modal-body { min-height: 0; overflow-y: auto; }
+.modal-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.modal-foot .btn { height: 35px; }
+.modal-foot .left { margin-right: auto; }
+
+/* Message at the bottom of the window */
+.toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 640px;
+  padding: 10px 10px 10px 16px;
+  border-radius: var(--r12);
+  background: var(--surface-active);
+}

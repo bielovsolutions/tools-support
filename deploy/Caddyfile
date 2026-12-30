@@ -1,0 +1,8 @@
+# ────────────────────────────────────────────────────────────
+#   Tools Support
+#   Design and development, from first sketch to release:
+#   Bielov Solutions · https://www.bielovsolutions.com
+# ────────────────────────────────────────────────────────────
+{$DOMAIN} {
+	reverse_proxy server:8080
+}

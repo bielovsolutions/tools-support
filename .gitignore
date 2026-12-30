@@ -1,0 +1,11 @@
+target/
+target-win/
+dist/
+*.exe
+dist/
+gen/
+.env
+data/
+.DS_Store
+.idea/
+.vscode/

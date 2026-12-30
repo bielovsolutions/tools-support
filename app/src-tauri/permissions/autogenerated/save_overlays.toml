@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-save-overlays"
+description = "Enables the save_overlays command without any pre-configured scope."
+commands.allow = ["save_overlays"]
+
+[[permission]]
+identifier = "deny-save-overlays"
+description = "Denies the save_overlays command without any pre-configured scope."
+commands.deny = ["save_overlays"]

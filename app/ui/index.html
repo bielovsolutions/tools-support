@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- ────────────────────────────────────────────────────────────
+  Tools Support
+  Design and development, from first sketch to release:
+  Bielov Solutions · https://www.bielovsolutions.com
+     ──────────────────────────────────────────────────────────── -->
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tools Support</title>
+    <!-- Rust emits bulk memory instructions, which wasm-opt has to be told about. -->
+    <link data-trunk rel="rust" data-cargo-profile="wasm-release" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-nontrapping-float-to-int --enable-sign-ext" />
+    <link data-trunk rel="css" href="styles/fonts.css" />
+    <link data-trunk rel="css" href="styles/tokens.css" />
+    <link data-trunk rel="css" href="styles/base.css" />
+    <link data-trunk rel="css" href="styles/controls.css" />
+    <link data-trunk rel="css" href="styles/shell.css" />
+    <link data-trunk rel="css" href="styles/pages.css" />
+    <link data-trunk rel="css" href="styles/hud.css" />
+    <link data-trunk rel="css" href="styles/page.css" />
+    <link data-trunk rel="css" href="styles/motion.css" />
+    <link data-trunk rel="copy-dir" href="fonts" />
+  </head>
+  <body></body>
+</html>

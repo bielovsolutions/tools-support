@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-norms"
+description = "Enables the set_norms command without any pre-configured scope."
+commands.allow = ["set_norms"]
+
+[[permission]]
+identifier = "deny-set-norms"
+description = "Denies the set_norms command without any pre-configured scope."
+commands.deny = ["set_norms"]

@@ -1,0 +1,49 @@
+# ────────────────────────────────────────────────────────────
+#   Tools Support
+#   Design and development, from first sketch to release:
+#   Bielov Solutions · https://www.bielovsolutions.com
+# ────────────────────────────────────────────────────────────
+
+[package]
+name = "ts-app"
+description = "Tools Support desktop application"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "ToolsSupport"
+path = "src/main.rs"
+
+[features]
+# Serve the interface from inside the .exe instead of the dev server.
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+base64 = "0.22"
+chrono.workspace = true
+dirs = "7"
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ts-core.workspace = true
+ureq = { version = "3", default-features = false, features = ["json"] }
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
+
+[target.'cfg(windows)'.dependencies]
+ts-platform.workspace = true
+# Windows checks the certificate itself, so a company's own ones work too.
+ureq = { version = "3", default-features = false, features = ["json", "native-tls"] }
+
+[lints]
+workspace = true

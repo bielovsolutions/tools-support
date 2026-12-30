@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reload-triggers"
+description = "Enables the reload_triggers command without any pre-configured scope."
+commands.allow = ["reload_triggers"]
+
+[[permission]]
+identifier = "deny-reload-triggers"
+description = "Denies the reload_triggers command without any pre-configured scope."
+commands.deny = ["reload_triggers"]

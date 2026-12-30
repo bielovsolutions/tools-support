@@ -1,0 +1,55 @@
+# ────────────────────────────────────────────────────────────
+#   Tools Support
+#   Design and development, from first sketch to release:
+#   Bielov Solutions · https://www.bielovsolutions.com
+# ────────────────────────────────────────────────────────────
+
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/server", "crates/platform", "app/src-tauri", "app/ui"]
+default-members = ["crates/core", "crates/server", "crates/platform"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+authors = ["Bielov Solutions <https://www.bielovsolutions.com>"]
+homepage = "https://www.bielovsolutions.com"
+
+[workspace.dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+getrandom = "0.3"
+sha2 = { version = "0.10", default-features = false }
+thiserror = "2"
+windows-sys = "0.61"
+ts-core = { path = "crates/core" }
+ts-platform = { path = "crates/platform" }
+
+# Checked in every crate: `cargo clippy --workspace -- -D warnings`.
+[workspace.lints.clippy]
+doc_markdown = "warn"
+manual_let_else = "warn"
+map_unwrap_or = "warn"
+match_wildcard_for_single_variants = "warn"
+needless_pass_by_value = "warn"
+redundant_clone = "warn"
+redundant_closure_for_method_calls = "warn"
+semicolon_if_nothing_returned = "warn"
+single_match_else = "warn"
+undocumented_unsafe_blocks = "warn"
+uninlined_format_args = "warn"
+use_self = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+# An impossible number stops the call instead of wrapping around.
+overflow-checks = true
+
+# The interface is downloaded from disk at every start of every window: small beats fast.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+panic = "abort"

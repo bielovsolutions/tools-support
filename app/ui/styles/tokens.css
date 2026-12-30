@@ -1,0 +1,86 @@
+/* ────────────────────────────────────────────────────────────
+   Tools Support
+   Design and development, from first sketch to release:
+   Bielov Solutions · https://www.bielovsolutions.com
+   ──────────────────────────────────────────────────────────── */
+
+/* The names match the colour styles of the Figma file. */
+:root {
+  --bg-black: #000000;
+  --surface-sidebar: #0a0a0a;
+  --surface-inset: #0e0e0e;
+  --surface-card: #171717;
+  --surface-raised: #1a1a1a;
+  --surface-control: #1f1f1f;
+  --surface-button: #222222;
+  --surface-hover: #262626;
+  --surface-active: #2a2a2a;
+  --surface-avatar: #2e2e2e;
+  --surface-switch-off: #333333;
+  --surface-chip: #383838;
+  --surface-handle: #4a4a4a;
+  --surface-track-fill: #555555;
+  --surface-nav-active: #1c1c1c;
+
+  --text-primary: #fafafa;
+  --text-white: #ffffff;
+  --text-body: #d4d4d4;
+  --text-soft: #cfcfcf;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #888888;
+  --text-muted: #777777;
+  --text-faint: #6b6b6b;
+  --text-disabled: #5c5c5c;
+  --text-on-light: #131313;
+  --text-tertiary-50: rgb(136 136 136 / 50%);
+  --text-tertiary-25: rgb(136 136 136 / 25%);
+
+  --action-primary-fill: #ededed;
+  --brand-primary: #614de2;
+  --brand-primary-hover: #7d6bf2;
+  --brand-primary-text: #b4a9f5;
+  --brand-primary-22: rgb(97 77 226 / 22%);
+
+  --status-success: #00ffaa;
+  --status-success-16: rgb(0 255 170 / 16%);
+  --status-warning: #f0c062;
+  --status-danger: #ff6b6b;
+  --status-danger-15: rgb(255 107 107 / 15%);
+  --status-danger-muted: #d99a9a;
+
+  --overlay-white-04: rgb(255 255 255 / 4%);
+  --overlay-white-07: rgb(255 255 255 / 7%);
+  --overlay-white-12: rgb(255 255 255 / 12%);
+  --overlay-scrim: rgb(0 0 0 / 62%);
+  --overlay-panel-90: rgb(16 16 16 / 90%);
+  --overlay-panel-97: rgb(16 16 16 / 97%);
+
+  --r7: 7px;
+  --r9: 9px;
+  --r10: 10px;
+  --r11: 11px;
+  --r12: 12px;
+  --r14: 14px;
+  --r20: 20px;
+  --r22: 22px;
+}
+
+/* iOS style corner smoothing (the design uses 60%). A superellipse looks
+   tighter than a circle of the same radius, so the radii grow with it.
+   https://developer.mozilla.org/en-US/docs/Web/CSS/corner-shape */
+@supports (corner-shape: squircle) {
+  :root {
+    --r7: 8.5px;
+    --r9: 11px;
+    --r10: 12px;
+    --r11: 13.5px;
+    --r12: 14.5px;
+    --r14: 17px;
+    --r20: 24px;
+    --r22: 26px;
+  }
+
+  * {
+    corner-shape: superellipse(1.35);
+  }
+}
