@@ -1,6 +1,6 @@
 # Tools Support server
 
-**English** · [Русский](README.ru.md)
+**English** · [Norsk](README.no.md)
 
 Keeps the team and its tokens, gives out base triggers and new versions of the app.
 You need a Linux server (x86-64, 1 GB of memory is enough) and a domain such as `tools.example.com`.
